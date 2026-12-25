@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LocalRedactStudio.App.ViewModels"
+             xmlns:v="using:LocalRedactStudio.App.Views"
+             xmlns:img="using:LocalRedactStudio.Core.Images"
+             x:Class="LocalRedactStudio.App.Views.ImageView"
+             x:DataType="vm:ImageDocumentViewModel">
+
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+    <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+  </UserControl.KeyBindings>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Right" Width="330" BorderBrush="#D1D9E0" BorderThickness="1,0,0,0">
+      <ScrollViewer>
+        <StackPanel Margin="16,10" Spacing="8">
+          <TextBlock Classes="h2" Text="Areas to cover" />
+          <TextBlock Classes="muted" TextWrapping="Wrap"
+                     Text="Drag on the image to add an area. Drag an area to move it and its edges to resize it. Arrow keys move the selected area, Shift and arrow keys resize it." />
+          <WrapPanel>
+            <Button x:Name="AddButton" Content="Add" Command="{Binding AddInMiddleCommand}" Margin="0,0,6,6" />
+            <Button x:Name="DeleteButton" Content="Delete" Command="{Binding DeleteCommand}" Margin="0,0,6,6" />
+            <Button Content="Delete all" Command="{Binding DeleteAllCommand}" Margin="0,0,6,6" />
+            <Button Content="Undo" Command="{Binding UndoCommand}" Margin="0,0,6,6" />
+            <Button Content="Redo" Command="{Binding RedoCommand}" Margin="0,0,6,6" />
+          </WrapPanel>
+          <ListBox x:Name="AreaList" Classes="compact" MaxHeight="170" ItemsSource="{Binding Rectangles}"
+                   SelectedIndex="{Binding SelectedIndex}" IsVisible="{Binding HasRectangles}"
+                   AutomationProperties.Name="Areas to cover">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="img:PixelRect">
+                <TextBlock>
+                  <Run Text="{Binding Width, Mode=OneWay}" /><Run Text=" × " /><Run Text="{Binding Height, Mode=OneWay}" />
+                  <Run Text=" at " /><Run Text="{Binding X, Mode=OneWay}" /><Run Text=", " /><Run Text="{Binding Y, Mode=OneWay}" />
+                </TextBlock>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="6" IsVisible="{Binding HasSelection}">
+            <TextBlock Text="Left" VerticalAlignment="Center" />
+            <NumericUpDown Grid.Column="1" Value="{Binding X}" Minimum="0" FormatString="0" ShowButtonSpinner="False" MinWidth="0" AutomationProperties.Name="Left" />
+            <TextBlock Grid.Column="2" Text="Top" VerticalAlignment="Center" />
+            <NumericUpDown Grid.Column="3" Value="{Binding Y}" Minimum="0" FormatString="0" ShowButtonSpinner="False" MinWidth="0" AutomationProperties.Name="Top" />
+            <TextBlock Grid.Row="1" Text="Width" VerticalAlignment="Center" />
+            <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding Width}" Minimum="1" FormatString="0" ShowButtonSpinner="False" MinWidth="0" AutomationProperties.Name="Width" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="Height" VerticalAlignment="Center" />
+            <NumericUpDown Grid.Row="1" Grid.Column="3" Value="{Binding Height}" Minimum="1" FormatString="0" ShowButtonSpinner="False" MinWidth="0" AutomationProperties.Name="Height" />
+          </Grid>
+          <Border Classes="notice" IsVisible="{Binding IsJpegSource}">
+            <TextBlock TextWrapping="Wrap" FontSize="12"
+                       Text="JPEG compression leaves traces of a detail in the block of pixels around it. Whole blocks are therefore covered, as the dashed line shows." />
+          </Border>
+
+          <TextBlock Classes="h2" Text="Redacted copy" />
+          <Grid ColumnDefinitions="90,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+            <TextBlock Text="Cover with" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:ImageDocumentViewModel.Fills}" SelectedItem="{Binding Fill}"
+                      HorizontalAlignment="Stretch" AutomationProperties.Name="Cover with" />
+            <TextBlock Grid.Row="1" Text="Format" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{x:Static vm:ImageDocumentViewModel.Formats}" SelectedIndex="{Binding FormatIndex}"
+                      HorizontalAlignment="Stretch" AutomationProperties.Name="Format" />
+            <TextBlock Grid.Row="2" Text="Quality" VerticalAlignment="Center" IsVisible="{Binding IsJpeg}" />
+            <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding JpegQuality}" Minimum="1" Maximum="100" FormatString="0"
+                           IsVisible="{Binding IsJpeg}" AutomationProperties.Name="JPEG quality" />
+          </Grid>
+
+          <TextBlock Classes="h2" Text="Left out of the copy" />
+          <ItemsControl x:Name="RemovedList" ItemsSource="{Binding Removed}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock Text="{Binding StringFormat='• {0}'}" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="muted" Text="This file has no metadata." IsVisible="{Binding !HasRemoved}" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="12,6" BorderBrush="#D1D9E0" BorderThickness="0,1,0,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
+          <Button Content="−" Click="OnZoomOut" AutomationProperties.Name="Zoom out" />
+          <Button Content="+" Click="OnZoomIn" AutomationProperties.Name="Zoom in" />
+          <Button Content="Fit" Click="OnZoomFit" />
+          <Button Content="100 %" Click="OnZoomFull" />
+        </StackPanel>
+        <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Classes="muted"
+                   Text="Images are not searched automatically. Check names, addresses, tabs, notifications and reflections yourself." />
+      </DockPanel>
+    </Border>
+
+    <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#E6EAEF">
+      <v:ImageCanvas x:Name="Canvas" Document="{Binding}" ShowResult="{Binding ShowResult, FallbackValue=False}" Cursor="Cross"
+                     Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     RenderOptions.BitmapInterpolationMode="HighQuality" AutomationProperties.Name="Image" />
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

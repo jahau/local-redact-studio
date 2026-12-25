@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LocalRedactStudio.Core</RootNamespace>
+    <Description>Irreversible redaction of images and text. No UI dependencies and no network code.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
+    <InternalsVisibleTo Include="LocalRedactStudio.Tests" />
+  </ItemGroup>
+
+</Project>
