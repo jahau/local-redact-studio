@@ -50,10 +50,9 @@ INFO  auth  login ok user=[REDACTED:EMAIL-3] ip=[REDACTED:IP-1]
 
 ## Install
 
-There is no release yet. Every successful [CI run](https://github.com/jahau/local-redact-studio/actions/workflows/ci.yml)
-has the archives as an artifact named `release-archives`: a `.zip` for Windows x64 and a `.tar.gz` for
-Linux x64 (glibc, X11 or XWayland), with a `SHA256SUMS` file. They need no .NET installation. Unpack one, keep the files
-together and start `LocalRedactStudio`.
+Download the archive for your system from the [releases page](https://github.com/jahau/local-redact-studio/releases): the
+`.zip` for Windows x64 or the `.tar.gz` for Linux x64 (glibc, X11 or XWayland). They need no .NET installation. Compare
+the file with `SHA256SUMS`, unpack it, keep the files together and start `LocalRedactStudio`.
 
 The binaries are not signed, so Windows SmartScreen may warn about them.
 
