@@ -1,0 +1,12 @@
+2026-05-04T08:12:01Z INFO  api      started version=2.4.1 build=10.0.26100.1
+2026-05-04T08:12:03Z INFO  db       connecting to postgres://harbour:s3cr3t-pa55@db.example.net:5432/harbour
+2026-05-04T08:12:04Z DEBUG config   {"smtpHost":"mail.example.com","smtpPassword":"correct horse battery","retries":3}
+2026-05-04T08:13:17Z INFO  auth     login ok user=ada@example.com name="Ada Example" ip=192.0.2.17
+2026-05-04T08:13:18Z DEBUG http     GET /v1/customers Authorization: Bearer synthetic-token-0123456789abcdef 200
+2026-05-04T08:14:40Z WARN  auth     login failed user=bertil.sample@example.org ip=2001:db8:85a3::8a2e:370:7334
+2026-05-04T08:14:59Z WARN  auth     login failed user=bertil.sample@example.org ip=2001:db8:85a3::8a2e:370:7334
+2026-05-04T08:15:02Z INFO  export   nightly export for Ada Example queued api_key=demo-key-7f3a-91c2
+2026-05-04T08:15:09Z ERROR export   upstream rejected demo-key-7f3a-91c2: quota exceeded
+2026-05-04T08:15:10Z INFO  llm      summary written max_tokens=4096
+2026-05-04T08:16:22Z INFO  auth     login ok user=äiti@esimerkki.example ip=192.0.2.17
+2026-05-04T08:17:00Z DEBUG aws      using access key AKIAIOSFODNN7EXAMPLE in eu-north-1
