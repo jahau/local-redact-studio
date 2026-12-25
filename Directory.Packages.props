@@ -2,8 +2,8 @@
   <!-- Versions are pinned centrally and locked per project. Licences: docs/license-review.md. -->
   <ItemGroup Label="Redaction engine">
     <!-- The version Avalonia.Skia 12.2 is built against. Update the two together. -->
-    <PackageVersion Include="SkiaSharp" Version="3.119.4" />
-    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" />
+    <PackageVersion Include="SkiaSharp" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
   </ItemGroup>
   <ItemGroup Label="Desktop UI">
     <PackageVersion Include="Avalonia" Version="12.2.2" />
