@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+# Release packaging (scripts/package-release.sh, scripts/third-party-notices.sh)
+/dist/
+/dist-again/
+/notices/
+TestResults/
+*.binlog
+
+# IDE and OS files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
