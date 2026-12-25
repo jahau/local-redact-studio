@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LocalRedactStudio.Core/LocalRedactStudio.Core.csproj" />
+    <Project Path="src/LocalRedactStudio.App/LocalRedactStudio.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LocalRedactStudio.Tests/LocalRedactStudio.Tests.csproj" />
+    <Project Path="tests/LocalRedactStudio.App.Tests/LocalRedactStudio.App.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/LocalRedactStudio.DevTools/LocalRedactStudio.DevTools.csproj" />
+  </Folder>
+</Solution>

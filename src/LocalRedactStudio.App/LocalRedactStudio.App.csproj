@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>LocalRedactStudio</AssemblyName>
+    <RootNamespace>LocalRedactStudio.App</RootNamespace>
+    <Description>Desktop application for redacting screenshots and logs offline.</Description>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Release binaries (see .github/workflows/ci.yml); listed so the lock file covers them. -->
+    <RuntimeIdentifiers>win-x64;linux-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LocalRedactStudio.Core\LocalRedactStudio.Core.csproj" />
+    <InternalsVisibleTo Include="LocalRedactStudio.App.Tests" />
+    <InternalsVisibleTo Include="LocalRedactStudio.DevTools" />
+  </ItemGroup>
+
+</Project>
