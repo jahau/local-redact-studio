@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up credentials (ada:pw) in the redaction tests"
+regexes = ['''YWRhOnB3''']
