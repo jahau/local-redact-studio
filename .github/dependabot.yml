@@ -11,6 +11,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Avalonia.Skia 12.2 is built against SkiaSharp 3. Update the two together.
+      - dependency-name: "SkiaSharp*"
+        update-types: ["version-update:semver-major"]
     groups:
       avalonia:
         patterns: ["Avalonia*"]
