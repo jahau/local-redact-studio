@@ -1,6 +1,7 @@
 # Local Redact Studio
 
 [![CI](https://github.com/jahau/local-redact-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/jahau/local-redact-studio/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jahau/local-redact-studio)](https://github.com/jahau/local-redact-studio/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A desktop application for Windows and Linux that prepares screenshots and logs for sharing. You cover
