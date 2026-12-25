@@ -1,0 +1,12 @@
+2026-05-04T08:12:01Z INFO  api      started version=2.4.1 build=10.0.26100.1
+2026-05-04T08:12:03Z INFO  db       connecting to postgres://[REDACTED:URL-CREDENTIALS-1]@db.example.net:5432/harbour
+2026-05-04T08:12:04Z DEBUG config   {"smtpHost":"mail.example.com","smtpPassword":"[REDACTED:SECRET-1]","retries":3}
+2026-05-04T08:13:17Z INFO  auth     login ok user=[REDACTED:EMAIL-1] name="[REDACTED:CUSTOM-1]" ip=[REDACTED:IP-1]
+2026-05-04T08:13:18Z DEBUG http     GET /v1/customers Authorization: [REDACTED:AUTH-1] 200
+2026-05-04T08:14:40Z WARN  auth     login failed user=[REDACTED:EMAIL-2] ip=[REDACTED:IP-2]
+2026-05-04T08:14:59Z WARN  auth     login failed user=[REDACTED:EMAIL-2] ip=[REDACTED:IP-2]
+2026-05-04T08:15:02Z INFO  export   nightly export for [REDACTED:CUSTOM-1] queued api_key=[REDACTED:SECRET-2]
+2026-05-04T08:15:09Z ERROR export   upstream rejected [REDACTED:SECRET-2]: quota exceeded
+2026-05-04T08:15:10Z INFO  llm      summary written max_tokens=4096
+2026-05-04T08:16:22Z INFO  auth     login ok user=[REDACTED:EMAIL-3] ip=[REDACTED:IP-1]
+2026-05-04T08:17:00Z DEBUG aws      using access key [REDACTED:TOKEN-1] in eu-north-1

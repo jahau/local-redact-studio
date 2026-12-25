@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "disabledRules": [],
+  "customPatterns": [
+    {
+      "pattern": "Ada Example",
+      "isRegex": false,
+      "matchCase": false
+    }
+  ],
+  "findRepeats": true
+}
